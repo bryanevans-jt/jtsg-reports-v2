@@ -32,12 +32,12 @@ ALTER TABLE intake_form_submissions ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Org users can insert intake forms" ON intake_form_submissions;
 CREATE POLICY "Org users can insert intake forms"
   ON intake_form_submissions FOR INSERT
-  WITH CHECK (is_org_user());
+  WITH CHECK (is_report_org_user());
 
 DROP POLICY IF EXISTS "Admins can read intake forms" ON intake_form_submissions;
 CREATE POLICY "Admins can read intake forms"
   ON intake_form_submissions FOR SELECT
-  USING (is_admin_user());
+  USING (is_report_admin_user());
 
 -- Allow intakeForms in report_jobs if used later (non-breaking widen of check)
 ALTER TABLE report_jobs DROP CONSTRAINT IF EXISTS report_jobs_report_type_check;
