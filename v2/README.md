@@ -21,6 +21,7 @@ Copy `.env.example` to `.env.local` and fill in:
 - `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN` - OAuth credentials for Drive/Docs/Gmail
 - `CRON_SECRET` - Random string for securing cron endpoints
 - `VPR_MIGRATION_SHEET_ID` - (Optional) Google Sheet ID for one-time VPR migration
+- `INTAKE_FORMS_DRIVE_FOLDER_ID` - (Optional) Drive folder for Intake Forms PDFs; defaults to `1LDgqC9X3sT_q_9lU2uD4lMWNWv91XNFt`
 
 ### 3. Google OAuth
 
@@ -62,7 +63,8 @@ Create three cron jobs:
 - **Vocational Progress Reports** (VPR) - Progress reports by service stage
 - **JTSG Vocational Monthly Reports** - JTSG-specific monthly reports
 - **Employment Verification Form** (EVF) - Employment verification
-- **JTSG Time Sheet** - Under maintenance
+- **JTSG Time Sheet** - Time sheet upload for vocational services
+- **Intake Forms** - Upload intake paperwork (any service); converts/merges to PDF and saves to Drive
 
 ## Supported Employment Stages (trigger Missing/Overdue check)
 

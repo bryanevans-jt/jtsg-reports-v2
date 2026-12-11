@@ -36,6 +36,7 @@ In your Vercel project: **Settings** → **Environment Variables**. Add:
 | `GOOGLE_OAUTH_REFRESH_TOKEN` | (your refresh token) | From .env.local |
 | `CRON_SECRET` | (random string) | Same as .env.local or generate new |
 | `VPR_MIGRATION_SHEET_ID` | (optional) | Only if using VPR migration |
+| `INTAKE_FORMS_DRIVE_FOLDER_ID` | `1LDgqC9X3sT_q_9lU2uD4lMWNWv91XNFt` | Optional; defaults to `.Intake Forms` folder |
 
 Apply to **Production**, **Preview**, and **Development** as needed.
 
@@ -90,6 +91,8 @@ Or run the SQL from `supabase/migrations/*.sql` in the Supabase SQL Editor.
 
 - [ ] Sign in with a @thejoshuatree.org Google account
 - [ ] Configure Drive folders and templates in Admin Portal
+- [ ] Confirm the Google OAuth account has **Editor** access to Intake Forms folder `1LDgqC9X3sT_q_9lU2uD4lMWNWv91XNFt` (`.Intake Forms`)
+- [ ] Apply migration `005_intake_forms.sql` (creates `intake_form_submissions` and seeds the Drive folder ID)
 - [ ] Upload JTSG TSVS template PDF (if using)
 - [ ] Add report notification recipients in Admin Portal
 - [ ] Test one report submission per type

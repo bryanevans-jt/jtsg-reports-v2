@@ -11,6 +11,7 @@ import { VPRForm } from '@/components/reports/VPRForm';
 import { JTSGVMRForm } from '@/components/reports/JTSGVMRForm';
 import { EVFForm } from '@/components/reports/EVFForm';
 import { JTSGTSVSForm } from '@/components/reports/JTSGTSVSForm';
+import { IntakeForm } from '@/components/reports/IntakeForm';
 import { ReviewAndSign } from '@/components/reports/ReviewAndSign';
 import { SubmissionStatus } from '@/components/reports/SubmissionStatus';
 
@@ -22,11 +23,12 @@ type Screen =
   | 'JTSG_VMR_FORM'
   | 'JTSG_TSVS_FORM'
   | 'EVF_FORM'
+  | 'INTAKE_FORM'
   | 'REVIEW_AND_SIGN'
   | 'JTSG_VMR_REVIEW'
   | 'SUBMISSION_STATUS';
 
-type ReportType = 'seMonthly' | 'vpr' | 'jtsgvmr' | 'evf' | 'jtsgtsvs';
+type ReportType = 'seMonthly' | 'vpr' | 'jtsgvmr' | 'evf' | 'jtsgtsvs' | 'intakeForms';
 
 export default function ReportsPage() {
   const router = useRouter();
@@ -105,6 +107,8 @@ export default function ReportsPage() {
               setScreen('EVF_FORM');
             } else if (type === 'jtsgtsvs') {
               setScreen('JTSG_TSVS_FORM');
+            } else if (type === 'intakeForms') {
+              setScreen('INTAKE_FORM');
             }
           }}
         />
@@ -182,6 +186,17 @@ export default function ReportsPage() {
 
       {screen === 'EVF_FORM' && (
         <EVFForm
+          user={user}
+          onSuccess={(msg) => {
+            setMessage(msg);
+            setScreen('SUBMISSION_STATUS');
+          }}
+          onError={(msg) => showMessage(msg, true)}
+        />
+      )}
+
+      {screen === 'INTAKE_FORM' && (
+        <IntakeForm
           user={user}
           onSuccess={(msg) => {
             setMessage(msg);

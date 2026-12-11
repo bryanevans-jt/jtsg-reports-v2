@@ -15,7 +15,7 @@ export async function GET() {
   const { data, error } = await admin.from('admin_config').select('*').limit(1).maybeSingle();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   const cfg = data || {
-    drive_folders: { se_monthly: '', vpr_default: '', vpr_by_stage: {}, jtsg_vmr: '', evf: '', jtsg_tsvs: '', signature_temp: '' },
+    drive_folders: { se_monthly: '', vpr_default: '', vpr_by_stage: {}, jtsg_vmr: '', evf: '', jtsg_tsvs: '', intake_forms: '1LDgqC9X3sT_q_9lU2uD4lMWNWv91XNFt', signature_temp: '' },
     doc_templates: { se_monthly: '', vpr: '', jtsg_vmr: '', evf: '', jtsg_tsvs: '' },
     report_notification_recipients: [],
   };

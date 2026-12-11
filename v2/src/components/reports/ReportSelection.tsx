@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { SignOutButton } from '@/components/SignOutButton';
 
-type ReportType = 'seMonthly' | 'vpr' | 'jtsgvmr' | 'evf' | 'jtsgtsvs';
+type ReportType = 'seMonthly' | 'vpr' | 'jtsgvmr' | 'evf' | 'jtsgtsvs' | 'intakeForms';
 
 interface Props {
   user: { email: string; displayName: string };
@@ -38,6 +38,7 @@ export function ReportSelection({ user, onSelect }: Props) {
             <option value="jtsgvmr">JTSG Vocational Monthly Reports</option>
             <option value="jtsgtsvs">JTSG Time Sheet for Vocational Services</option>
             <option value="evf">Employment Verification Form</option>
+            <option value="intakeForms">Intake Forms</option>
           </select>
         </div>
         <button
